@@ -24,7 +24,7 @@ let
       ];
       start = [ "workspaces" "vpn_widget" ];
     };
-    config_version = 16;
+    config_version = 20;
     desktop_widgets = {
       grid = {
         cell_size = 8;

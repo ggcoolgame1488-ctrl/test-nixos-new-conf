@@ -8,6 +8,7 @@
     ./fish.nix
     ./user-packages.nix
     ./kitty.nix
+    ./niri.nix
     ./fastfetch.nix
     ./noctalia-kbdlight.nix
   ];
