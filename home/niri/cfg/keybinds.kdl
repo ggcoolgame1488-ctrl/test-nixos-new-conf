@@ -9,6 +9,8 @@ binds {
     Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
 
     Alt+G                                { spawn "/home/ilusha/Downloads/yamusic-rs-x86_64.AppImage"; }
+
+    Ctrl+Grave { spawn "noctalia" "msg" "panel-toggle" "tordex/processes:panel"; }
     
     // ─── Applications ───
     Alt+W                               hotkey-overlay-title="Open Terminal: Kitty" { spawn "kitty"; }

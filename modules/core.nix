@@ -1,14 +1,8 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   # --- Ядро системы ---
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-lto;
-
-  # Запасной пункт GRUB на случай проблем с новым ядром.
-  specialisation.cachyos-lts.configuration = {
-    boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-lts-lto;
-    boot.loader.grub.configurationName = "CachyOS LTS LTO";
-  };
 
   # --- Загрузчик GRUB ---
   boot.loader = {
