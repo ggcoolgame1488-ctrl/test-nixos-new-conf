@@ -23,6 +23,8 @@
     ./services/zapret-rust.nix
   ];
 
+  programs.happ.enable = true;
+
   # ВАЖНО: Версия должна совпадать с изначальной установкой системы
   system.stateVersion = "26.05";
 }

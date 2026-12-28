@@ -39,7 +39,4 @@
     enableFnKeys = true;
     enableResumeRestore = true;
   };
-
-  systemd.services.kbdlight-restore.after = [ "systemd-modules-load.service" ];
-  systemd.services.kbdlight-keys.after = [ "systemd-modules-load.service" ];
 }

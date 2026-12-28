@@ -33,14 +33,11 @@ in
     efibootmgr
 
     # --- Терминал и оболочка ---
-    fish
     starship
-    kitty
     alacritty
     eza
     bat
     btop
-    fastfetch
     unimatrix
 
     # --- Сеть и безопасность ---
@@ -84,7 +81,6 @@ in
 
     # --- Системные утилиты ---
     noctalia
-    steam-run
 
     # --- Системные библиотеки ---
     glib

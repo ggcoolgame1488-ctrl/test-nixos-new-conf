@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    happ-nix.url = "github:d4hl/happ-nix/release";
+
     noctalia = {
       url = "github:noctalia-dev/noctalia/v5.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,8 +48,14 @@
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
   };
 
-  outputs = { self, nixpkgs, noctalia, home-manager, minegrub-world-sel-theme, colorful-p15, tg-ws-proxy, nix-cachyos-kernel, spinfetch, zapret-rust, ... }:
+  outputs = { self, happ-nix, nixpkgs, noctalia, home-manager, minegrub-world-sel-theme, colorful-p15, tg-ws-proxy, nix-cachyos-kernel, spinfetch, zapret-rust, ... }:
   {
+    checks.x86_64-linux = import ./checks.nix {
+      inherit (self.nixosConfigurations.nixos) pkgs config;
+    };
+
+    formatter.x86_64-linux = self.nixosConfigurations.nixos.pkgs.nixfmt;
+
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       specialArgs = {
         inherit colorful-p15 tg-ws-proxy;
@@ -70,6 +78,7 @@
           ];
         }
 
+        happ-nix.nixosModules.default
         ./configuration.nix
         minegrub-world-sel-theme.nixosModules.default
         zapret-rust.nixosModules.zapret-rust

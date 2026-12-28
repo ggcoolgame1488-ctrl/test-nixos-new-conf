@@ -17,23 +17,10 @@ in
 {
   xdg.configFile = lib.genAttrs (map (name: "niri/${name}") configFiles) (name: {
     source = ./niri + "/${lib.removePrefix "niri/" name}";
-    # Skip the collision check; niriConfigMigration backs up regular files
-    # after writeBoundary, before Home Manager replaces them with symlinks.
+    # These files are managed by Home Manager. The mutable Noctalia palette
+    # below is deliberately excluded. Do not create migration backups.
     force = true;
   });
-
-  # Existing hand-written files are kept as timestamped backups on migration.
-  # Do not force-overwrite them or set a global Home Manager backup policy.
-  home.activation.niriConfigMigration = lib.hm.dag.entryBetween
-    [ "linkGeneration" ] [ "writeBoundary" ] ''
-      for relative in ${lib.escapeShellArgs configFiles}; do
-        target=${lib.escapeShellArg "${config.xdg.configHome}/niri"}/"$relative"
-        if [ -e "$target" ] && [ ! -L "$target" ]; then
-          run ${pkgs.coreutils}/bin/mv --backup=numbered -- \
-            "$target" "$target.before-home-manager"
-        fi
-      done
-    '';
 
   # Noctalia regenerates this include when the wallpaper/theme changes.
   # Seed the captured palette on fresh installs, but never make it a store
